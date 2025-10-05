@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regalo de Cumpleaños</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #e0e0e0; /* Fondo gris claro */
+        }
+        .open-button {
+            padding: 15px 30px;
+            font-size: 20px;
+            cursor: pointer;
+            background-color: #007bff; /* Botón azul */
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); /* Fondo oscuro */
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            width: 500px; /* Tamaño para PC */
+        }
+        .modal-content h2 {
+            margin: 0 0 20px;
+            font-size: 24px;
+        }
+        button {
+            padding: 12px 25px;
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+        }
+        #yesButton {
+            background-color: #28a745; /* Verde para Sí */
+            color: white;
+        }
+        #noButton {
+            background-color: #dc3545; /* Rojo para No */
+            color: white;
+        }
+        #videoContainer {
+            display: none;
+            margin-top: 20px;
+        }
+        video {
+            width: 100%;
+            max-width: 450px; /* Tamaño del video para PC */
+        }
+    </style>
+</head>
+<body>
+    <button class="open-button" onclick="openModal()">Abrir</button>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <h2>¿El cumpleañero quiere conocer uno de sus regalos?</h2>
+            <button id="yesButton" onclick="playVideo()">Sí</button>
+            <button id="noButton" onclick="closeModal()">No</button>
+            <div id="videoContainer">
+                <!-- Cambia 'ruta_del_video.mp4' por la URL o nombre de tu video -->
+                <video controls>
+                    <source src="ruta_del_video.mp4" type="video/mp4">
+                    Tu navegador no soporta el video.
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('myModal').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('myModal').style.display = 'none';
+            document.getElementById('videoContainer').style.display = 'none';
+        }
+        function playVideo() {
+            document.getElementById('videoContainer').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
